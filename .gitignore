@@ -1,0 +1,10 @@
+﻿__pycache__/
+*.pyc
+.venv/
+.env
+data/*.db
+data/*.ics
+video/raw/
+video/out/*_voice.mp3
+*.log
+.dsh-office-*/

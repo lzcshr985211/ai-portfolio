@@ -1,0 +1,17 @@
+[
+  {
+    "id": "xunfei-agent",
+    "expected_verdict": "建议投",
+    "jd": "科大讯飞 AI Agent 应用研发工程师（2027 届校招，合肥）。负责会议助理、文档 Agent 等产品研发；要求熟悉 Python，真正动手做过大模型应用或 Agent，理解 Prompt/Context Engineering、Tool Calling、RAG、结构化输出；有可访问 Demo/GitHub 项目、Agent Eval 经验优先。"
+  },
+  {
+    "id": "env-engineer",
+    "expected_verdict": "建议投",
+    "jd": "环境工程岗：负责水处理工艺运行数据分析、监测报告编制；熟悉 GB 3838、水污染控制工程；会用 Excel/Python 处理数据；接受应届生，环境工程相关专业。"
+  },
+  {
+    "id": "frontend",
+    "expected_verdict": "不建议",
+    "jd": "前端开发工程师：3 年以上 React / TypeScript 经验，熟悉前端工程化、性能优化、组件库设计，有大型 ToB 产品经验。"
+  }
+]

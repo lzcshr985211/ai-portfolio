@@ -1,0 +1,42 @@
+# AI Agent 作品集（2027 届 · 李志成）
+
+两个可直接运行、可演示的 AI Agent 项目，配套演示视频与讲解文档。
+
+| 项目 | 一句话 | 对应岗位方向 |
+| --- | --- | --- |
+| [meeting-minutes-agent](<meeting-minutes-agent/README.md>) | 会议录音 → 结构化纪要 → 待办落库 → 追问 | 会议助理 / 语音 / Tool Calling |
+| [job-radar-agent](<job-radar-agent/README.md>) | JD + 简历 → 证据化匹配打分 → 改写建议 → 投递台账 | 求职 Agent / 工作流编排 / 评测 |
+
+## 技术栈总览
+
+- Python 3.10+，Pydantic 结构化输出，OpenAI 兼容接口（DeepSeek）
+- Streamlit 界面，SQLite 持久化
+- 可选本地语音转写（faster-whisper）
+- 评测脚本 + 离线 mock 模式（没有 key 也能跑通）
+
+## 快速开始
+
+```powershell
+cd meeting-minutes-agent
+pip install -r requirements.txt
+copy .env.example .env   # 填 DEEPSEEK_API_KEY
+streamlit run app.py
+```
+
+```powershell
+cd job-radar-agent
+pip install -r requirements.txt
+copy .env.example .env   # 填 DEEPSEEK_API_KEY
+streamlit run app.py
+```
+
+## 文档
+
+- [项目思路与知识点拆解](<docs/项目思路与知识点拆解.md>)
+- [演示视频脚本](<video/演示脚本.md>)
+
+## 注意
+
+- `.env` 不提交，`.gitignore` 已排除
+- 两个项目默认走离线 mock 模式，只有在 `.env` 里填了 key 才会真正调用模型
+- 先跑通，再录演示视频
