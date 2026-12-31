@@ -30,10 +30,18 @@ copy .env.example .env   # 填 DEEPSEEK_API_KEY
 streamlit run app.py
 ```
 
+## 演示视频
+
+- [会议纪要 Agent 演示（MP4，31 秒）](<video/out/meeting_minutes_agent_demo.mp4>)
+- [求职雷达 Agent 演示（MP4，28 秒）](<video/out/job_radar_agent_demo.mp4>)
+
+> 当前视频是离线演示模式（画面里有提示条），填好 key 后用 `video/record_demo.py` 重录一版。
+
 ## 文档
 
 - [项目思路与知识点拆解](<docs/项目思路与知识点拆解.md>)
 - [演示视频脚本](<video/演示脚本.md>)
+- [简历（DOCX）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞.docx>) · [简历（PDF）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞.pdf>)
 
 ## 注意
 
