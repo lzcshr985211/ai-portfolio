@@ -26,6 +26,13 @@ class TestSchema(unittest.TestCase):
             MatchResult(overall=50, verdict="随便")
 
 
+class TestConfig(unittest.TestCase):
+    def test_placeholder_key_treated_as_missing(self):
+        self.assertEqual(config._usable_key("sk-替换成你的key"), "")
+        self.assertEqual(config._usable_key("   "), "")
+        self.assertEqual(config._usable_key("sk-live-abc"), "sk-live-abc")
+
+
 class TestMockFlow(unittest.TestCase):
     def test_parse_and_match(self):
         with mock.patch.object(config, "MOCK", True):

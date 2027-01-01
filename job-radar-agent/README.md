@@ -38,33 +38,55 @@ JD 文本 ──→ LLM 结构化解析 → ParsedJD（must / nice 两档 + 权�
 
 ## 快速开始
 
+> 下面的命令在 **PowerShell / cmd** 里执行，不是在 Python 的 `>>>` 交互模式里。
+> 先进入 `job-radar-agent` 目录（按你的实际路径改）。
+
+**Windows 一键启动**：双击上一级目录的 `start_job.bat`，然后打开 <http://127.0.0.1:8502>。
+
+**手动启动**（需要 Python 3.9+）：
+
 ```powershell
+# 从 ai-portfolio 仓库根目录进入
+cd job-radar-agent
+
+# 0) 确认当前 python 是 3.9+（版本太低请换一个或先建好 .venv）
+python --version
+
+# 1) 创建虚拟环境（只需一次）
 python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
 
-# 复制 .env.example 为 .env，填 DEEPSEEK_API_KEY
-streamlit run app.py
+# 2) 安装依赖（只需一次）
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 评测（50 条合成 JD，看 verdict 一致性）
-python -m job_agent.eval
+# 3) 复制 .env.example 为 .env，填 DEEPSEEK_API_KEY（也可以先留空）
+copy .env.example .env
+
+# 4) 启动
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port 8502 --server.headless true
 ```
 
-没有 key：`$env:MOCK_LLM="1"`。
+打开 http://127.0.0.1:8502 。没有 key 也能跑：`DEEPSEEK_API_KEY` 留空会自动进入离线演示模式；也可以设 `MOCK_LLM=1` 显式开启。
+
+**启动报错速查**
+
+- 终端出现 `>>>`：进到 Python 交互模式了，输入 `exit()` 回车退出，再重来。
+- `'xxx' 不是内部或外部命令`：命令贴错终端或目录了；先 `cd` 到 `job-radar-agent`。
+- `ModuleNotFoundError`：依赖没装，回到第 2 步。
+- 端口被占用：换一个端口，比如 `--server.port 8503`。
 
 ## 评测
 
-`python -m job_agent.eval` 输出 `verdict_agreement`（模型 verdict 与人工标注一致的比例）。
+`.\.venv\Scripts\python.exe -m job_agent.eval` 输出 `verdict_agreement`（模型 verdict 与人工标注一致的比例）。
 2027-01-01 用 deepseek-chat 跑：50 条合成 JD，verdict_agreement 0.48，差一档以内 1.00
 （错的全是差一档）；合成评测集，只当回归测试，明细在 `sample_data/eval_result.json`。
 
 ## 测试
 
 ```powershell
-python -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-5 个用例，不调模型、不联网：schema 校验、mock 流程跑通、投递台账增查改。
+6 个用例，不调模型、不联网：schema 校验、占位符 key 识别、mock 流程跑通、投递台账增查改。
 
 ## 目录结构
 

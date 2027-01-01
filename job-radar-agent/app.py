@@ -85,6 +85,6 @@ with tab_match:
 with tab_log:
     apps = store.list_applications()
     if not apps:
-        st.info("还没有记录。先去左边匹配一个岗位。")
+        st.info("还没有记录。先去「① 岗位匹配」匹配一个岗位。")
     else:
         st.dataframe(pd.DataFrame(apps), use_container_width=True)
