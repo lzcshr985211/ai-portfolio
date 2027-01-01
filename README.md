@@ -37,10 +37,10 @@ streamlit run app.py
 
 ## 演示视频
 
-- [会议纪要 Agent 演示（MP4，31 秒）](<video/out/meeting_minutes_agent_demo.mp4>)
-- [求职雷达 Agent 演示（MP4，28 秒）](<video/out/job_radar_agent_demo.mp4>)
+- [会议纪要 Agent 演示（MP4，29 秒）](<video/out/meeting_minutes_agent_demo.mp4>)
+- [求职雷达 Agent 演示（MP4，29 秒）](<video/out/job_radar_agent_demo.mp4>)
 
-> 当前视频是离线演示模式（画面里有提示条），填好 key 后用 `video/record_demo.py` 重录一版。
+> 视频和截图是 2027-01-01 用真模型（DeepSeek `deepseek-chat`）跑出来录的；没配 key 时会自动回到离线演示模式。
 
 ## 文档
 

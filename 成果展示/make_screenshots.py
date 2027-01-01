@@ -26,7 +26,8 @@ with sync_playwright() as p:
     shot(page, "01_会议纪要_首页.png")
 
     page.get_by_role("button", name="生成纪要").click()
-    page.wait_for_timeout(6000)
+    page.wait_for_selector("text=已保存", timeout=180000)
+    page.wait_for_timeout(1500)
     shot(page, "02_会议纪要_生成结果.png")
 
     page.mouse.wheel(0, 500)
@@ -43,7 +44,8 @@ with sync_playwright() as p:
     shot(page, "05_求职雷达_首页.png")
 
     page.get_by_role("button", name="开始匹配").click()
-    page.wait_for_timeout(6000)
+    page.wait_for_selector("text=匹配分", timeout=180000)
+    page.wait_for_timeout(1500)
     shot(page, "06_求职雷达_匹配结果.png")
 
     page.mouse.wheel(0, 600)

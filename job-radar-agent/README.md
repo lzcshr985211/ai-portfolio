@@ -50,7 +50,7 @@ python -m job_agent.eval
 ## 评测
 
 `python -m job_agent.eval` 输出 `verdict_agreement`（模型 verdict 与人工标注一致的比例）。
-目前只有 3 条样本，数字意义有限，样本多了才可信。
+2027-01-01 用 deepseek-chat 跑：1.0（3/3）；只有 3 条样本，只当回归测试。
 
 ## 测试
 

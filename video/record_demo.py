@@ -89,25 +89,31 @@ def record(name: str, url: str, script) -> Path:
 def meeting_script(page):
     page.wait_for_timeout(1500)
     page.get_by_role("button", name="生成纪要").click()
-    page.wait_for_timeout(6000)
-    page.mouse.wheel(0, 600)
-    page.wait_for_timeout(4000)
+    page.wait_for_selector("text=已保存", timeout=240000)
+    page.wait_for_timeout(3000)
+    page.mouse.wheel(0, 500)
+    page.wait_for_timeout(3000)
+    page.mouse.wheel(0, 400)
+    page.wait_for_timeout(3000)
     page.get_by_role("tab", name="② 待办清单").click()
-    page.wait_for_timeout(5000)
+    page.wait_for_timeout(4000)
     page.get_by_role("tab", name="③ 追问").click()
-    page.wait_for_timeout(12000)
+    page.wait_for_timeout(4000)
+    page.mouse.wheel(0, 300)
+    page.wait_for_timeout(4000)
 
 
 def job_script(page):
     page.wait_for_timeout(1500)
     page.get_by_role("button", name="开始匹配").click()
-    page.wait_for_timeout(6000)
+    page.wait_for_selector("text=匹配分", timeout=240000)
+    page.wait_for_timeout(2500)
     page.mouse.wheel(0, 500)
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(2500)
     page.mouse.wheel(0, 500)
-    page.wait_for_timeout(4000)
+    page.wait_for_timeout(2500)
     page.mouse.wheel(0, 400)
-    page.wait_for_timeout(12000)
+    page.wait_for_timeout(2500)
 
 
 async def _tts(text: str, out: Path) -> None:
@@ -122,18 +128,20 @@ def make_voice(text: str, name: str) -> Path:
 
 
 def mux(video: Path, voice: Path, out: Path) -> None:
-    """视频 + 旁白 → mp4；视频要比旁白长，-shortest 让它停在旁白结束处。"""
+    """视频 + 旁白 → mp4；旁白短了就静音补齐，按视频长度收尾。"""
     cmd = [
         FFMPEG, "-y",
         "-i", str(video),
         "-i", str(voice),
+        "-filter_complex", "[1:a]apad[a]",
+        "-map", "0:v", "-map", "[a]",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "28",
         "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "128k",
         "-shortest",
         str(out),
     ]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
 def main():
