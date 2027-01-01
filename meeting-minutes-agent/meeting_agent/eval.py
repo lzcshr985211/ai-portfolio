@@ -79,6 +79,9 @@ def evaluate(cases_path: str | Path | None = None, verbose: bool = True) -> dict
         "precision": precision,
         "rows": rows,
     }
+    Path(CASES_PATH).with_name("eval_result.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     if verbose:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         if config.MOCK:

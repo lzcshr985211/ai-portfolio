@@ -4,6 +4,11 @@
 
 > 面向「求职 Agent」场景的完整 MVP。它解决的核心问题是：**让模型下结论，但必须给出证据，且不能替候选人编经历**。
 
+## 数据说明
+
+`sample_data/eval_cases.json` 的 50 条 JD 和期望结论都是**合成数据**（大模型生成，`synthetic: true`），
+不是真实招聘信息，也不是 HR 的真实判断，只用来做回归测试。
+
 ## 架构
 
 ```
@@ -41,7 +46,7 @@ pip install -r requirements.txt
 # 复制 .env.example 为 .env，填 DEEPSEEK_API_KEY
 streamlit run app.py
 
-# 评测（人工标注 3 条 JD，看 verdict 一致性）
+# 评测（50 条合成 JD，看 verdict 一致性）
 python -m job_agent.eval
 ```
 
@@ -50,7 +55,8 @@ python -m job_agent.eval
 ## 评测
 
 `python -m job_agent.eval` 输出 `verdict_agreement`（模型 verdict 与人工标注一致的比例）。
-2027-01-01 用 deepseek-chat 跑：1.0（3/3）；只有 3 条样本，只当回归测试。
+2027-01-01 用 deepseek-chat 跑：50 条合成 JD，verdict_agreement 0.48，差一档以内 1.00
+（错的全是差一档）；合成评测集，只当回归测试，明细在 `sample_data/eval_result.json`。
 
 ## 测试
 

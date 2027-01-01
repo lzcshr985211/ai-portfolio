@@ -1,0 +1,384 @@
+{
+  "cases": 50,
+  "mock_mode": false,
+  "verdict_agreement": 0.48,
+  "adjacent_or_same": 1.0,
+  "confusion": {
+    "强烈建议投": {
+      "强烈建议投": 2,
+      "建议投": 8,
+      "可以试试": 0,
+      "不建议": 0
+    },
+    "建议投": {
+      "强烈建议投": 0,
+      "建议投": 2,
+      "可以试试": 11,
+      "不建议": 0
+    },
+    "可以试试": {
+      "强烈建议投": 0,
+      "建议投": 0,
+      "可以试试": 8,
+      "不建议": 7
+    },
+    "不建议": {
+      "强烈建议投": 0,
+      "建议投": 0,
+      "可以试试": 0,
+      "不建议": 12
+    }
+  },
+  "rows": [
+    {
+      "id": "j001",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": false
+    },
+    {
+      "id": "j002",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": false
+    },
+    {
+      "id": "j003",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": false
+    },
+    {
+      "id": "j004",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 22,
+      "agree": true
+    },
+    {
+      "id": "j005",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": false
+    },
+    {
+      "id": "j006",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": true
+    },
+    {
+      "id": "j007",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": true
+    },
+    {
+      "id": "j008",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 42,
+      "agree": false
+    },
+    {
+      "id": "j009",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 42,
+      "agree": true
+    },
+    {
+      "id": "j010",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 28,
+      "agree": true
+    },
+    {
+      "id": "j011",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 82,
+      "agree": false
+    },
+    {
+      "id": "j012",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 68,
+      "agree": false
+    },
+    {
+      "id": "j013",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 82,
+      "agree": false
+    },
+    {
+      "id": "j014",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 22,
+      "agree": true
+    },
+    {
+      "id": "j015",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 38,
+      "agree": false
+    },
+    {
+      "id": "j016",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 42,
+      "agree": true
+    },
+    {
+      "id": "j017",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": false
+    },
+    {
+      "id": "j018",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": true
+    },
+    {
+      "id": "j019",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": true
+    },
+    {
+      "id": "j020",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 28,
+      "agree": true
+    },
+    {
+      "id": "j021",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": false
+    },
+    {
+      "id": "j022",
+      "expected": "强烈建议投",
+      "got": "强烈建议投",
+      "overall": 86,
+      "agree": true
+    },
+    {
+      "id": "j023",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 68,
+      "agree": false
+    },
+    {
+      "id": "j024",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": false
+    },
+    {
+      "id": "j025",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 22,
+      "agree": false
+    },
+    {
+      "id": "j026",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 42,
+      "agree": false
+    },
+    {
+      "id": "j027",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": true
+    },
+    {
+      "id": "j028",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 38,
+      "agree": true
+    },
+    {
+      "id": "j029",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 18,
+      "agree": true
+    },
+    {
+      "id": "j030",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": false
+    },
+    {
+      "id": "j031",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": false
+    },
+    {
+      "id": "j032",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 82,
+      "agree": false
+    },
+    {
+      "id": "j033",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": false
+    },
+    {
+      "id": "j034",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": false
+    },
+    {
+      "id": "j035",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": false
+    },
+    {
+      "id": "j036",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 38,
+      "agree": false
+    },
+    {
+      "id": "j037",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 68,
+      "agree": true
+    },
+    {
+      "id": "j038",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 58,
+      "agree": true
+    },
+    {
+      "id": "j039",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 42,
+      "agree": true
+    },
+    {
+      "id": "j040",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 28,
+      "agree": true
+    },
+    {
+      "id": "j041",
+      "expected": "强烈建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": false
+    },
+    {
+      "id": "j042",
+      "expected": "建议投",
+      "got": "建议投",
+      "overall": 78,
+      "agree": true
+    },
+    {
+      "id": "j043",
+      "expected": "强烈建议投",
+      "got": "强烈建议投",
+      "overall": 88,
+      "agree": true
+    },
+    {
+      "id": "j044",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 22,
+      "agree": true
+    },
+    {
+      "id": "j045",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 42,
+      "agree": false
+    },
+    {
+      "id": "j046",
+      "expected": "建议投",
+      "got": "建议投",
+      "overall": 82,
+      "agree": true
+    },
+    {
+      "id": "j047",
+      "expected": "可以试试",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": true
+    },
+    {
+      "id": "j048",
+      "expected": "不建议",
+      "got": "不建议",
+      "overall": 22,
+      "agree": true
+    },
+    {
+      "id": "j049",
+      "expected": "建议投",
+      "got": "可以试试",
+      "overall": 62,
+      "agree": false
+    },
+    {
+      "id": "j050",
+      "expected": "可以试试",
+      "got": "不建议",
+      "overall": 38,
+      "agree": false
+    }
+  ]
+}

@@ -52,7 +52,7 @@ class TestExtractRetry(unittest.TestCase):
     def test_mock_mode_returns_fixture(self):
         with mock.patch.object(config, "MOCK", True):
             result = extract.extract("随便写点什么")
-        self.assertEqual(result.title, "襄丹水厂项目周例会")
+        self.assertEqual(result.title, "示例项目周例会（虚构示例）")
 
 
 class TestStoreAndTools(unittest.TestCase):

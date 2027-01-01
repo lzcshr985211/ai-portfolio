@@ -1,0 +1,411 @@
+{
+  "cases": 50,
+  "mock_mode": false,
+  "tp": 154,
+  "fp": 21,
+  "fn": 12,
+  "recall": 0.928,
+  "precision": 0.88,
+  "rows": [
+    {
+      "id": "m001",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m002",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m003",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m004",
+      "gold": 3,
+      "pred": 3,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.667
+    },
+    {
+      "id": "m005",
+      "gold": 3,
+      "pred": 3,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.667
+    },
+    {
+      "id": "m006",
+      "gold": 3,
+      "pred": 4,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 0.75
+    },
+    {
+      "id": "m007",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m008",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m009",
+      "gold": 3,
+      "pred": 4,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.5
+    },
+    {
+      "id": "m010",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m011",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m012",
+      "gold": 3,
+      "pred": 3,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.667
+    },
+    {
+      "id": "m013",
+      "gold": 4,
+      "pred": 5,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 0.8
+    },
+    {
+      "id": "m014",
+      "gold": 4,
+      "pred": 4,
+      "hit": 2,
+      "recall": 0.5,
+      "precision": 0.5
+    },
+    {
+      "id": "m015",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m016",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m017",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m018",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m019",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m020",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m021",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m022",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m023",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m024",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m025",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m026",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m027",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m028",
+      "gold": 3,
+      "pred": 3,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.667
+    },
+    {
+      "id": "m029",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m030",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m031",
+      "gold": 4,
+      "pred": 5,
+      "hit": 3,
+      "recall": 0.75,
+      "precision": 0.6
+    },
+    {
+      "id": "m032",
+      "gold": 4,
+      "pred": 5,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 0.8
+    },
+    {
+      "id": "m033",
+      "gold": 5,
+      "pred": 5,
+      "hit": 5,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m034",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m035",
+      "gold": 5,
+      "pred": 8,
+      "hit": 3,
+      "recall": 0.6,
+      "precision": 0.375
+    },
+    {
+      "id": "m036",
+      "gold": 2,
+      "pred": 2,
+      "hit": 1,
+      "recall": 0.5,
+      "precision": 0.5
+    },
+    {
+      "id": "m037",
+      "gold": 2,
+      "pred": 2,
+      "hit": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m038",
+      "gold": 2,
+      "pred": 2,
+      "hit": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m039",
+      "gold": 2,
+      "pred": 2,
+      "hit": 2,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m040",
+      "gold": 3,
+      "pred": 3,
+      "hit": 2,
+      "recall": 0.667,
+      "precision": 0.667
+    },
+    {
+      "id": "m041",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m042",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m043",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m044",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m045",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m046",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m047",
+      "gold": 3,
+      "pred": 3,
+      "hit": 3,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m048",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    {
+      "id": "m049",
+      "gold": 4,
+      "pred": 5,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 0.8
+    },
+    {
+      "id": "m050",
+      "gold": 4,
+      "pred": 4,
+      "hit": 4,
+      "recall": 1.0,
+      "precision": 1.0
+    }
+  ]
+}

@@ -23,12 +23,22 @@ def evaluate(cases_path=None, verbose: bool = True) -> dict:
         return out
     cases = json.loads(Path(cases_path or CASES_PATH).read_text(encoding="utf-8"))
     resume = RESUME_PATH.read_text(encoding="utf-8")
-    rows, agree = [], 0
+    verdicts = ["强烈建议投", "建议投", "可以试试", "不建议"]
+    conf = {e: {g: 0 for g in verdicts} for e in verdicts}
+    rows, agree, adjacent = [], 0, 0
     for case in cases:
         parsed = jd_parser.parse_jd(case["jd"])
         result = matcher.match(parsed, resume)
         hit = result.verdict == case["expected_verdict"]
         agree += int(hit)
+        if (
+            case["expected_verdict"] in verdicts
+            and result.verdict in verdicts
+            and abs(verdicts.index(case["expected_verdict"]) - verdicts.index(result.verdict)) <= 1
+        ):
+            adjacent += 1
+        if case["expected_verdict"] in verdicts:
+            conf[case["expected_verdict"]][result.verdict] = conf[case["expected_verdict"]].get(result.verdict, 0) + 1
         rows.append(
             {
                 "id": case.get("id", "?"),
@@ -42,8 +52,13 @@ def evaluate(cases_path=None, verbose: bool = True) -> dict:
         "cases": len(cases),
         "mock_mode": config.MOCK,
         "verdict_agreement": round(agree / len(cases), 3) if cases else 0.0,
+        "adjacent_or_same": round(adjacent / len(cases), 3) if cases else 0.0,
+        "confusion": conf,
         "rows": rows,
     }
+    Path(CASES_PATH).with_name("eval_result.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     if verbose:
         print(json.dumps(out, ensure_ascii=False, indent=2))
         if config.MOCK:
