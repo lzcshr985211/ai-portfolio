@@ -52,6 +52,14 @@ python -m job_agent.eval
 `python -m job_agent.eval` 输出 `verdict_agreement`（模型 verdict 与人工标注一致的比例）。
 目前只有 3 条样本，数字意义有限，样本多了才可信。
 
+## 测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+5 个用例，不调模型、不联网：schema 校验、mock 流程跑通、投递台账增查改。
+
 ## 目录结构
 
 ```

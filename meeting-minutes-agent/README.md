@@ -91,6 +91,14 @@ meeting-minutes-agent/
 
 > 评测集目前是 2 段会议、8 条标注待办，数字仅供参考；换成真实模型跑完再更新。
 
+## 测试
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+10 个用例，不调模型、不联网（LLM 用 mock 打桩）：schema 校验、校验失败后重试、重试耗尽报错、SQLite 落库 / 查询 / 标记完成、导出 ics、评测匹配规则。
+
 ## 已知局限
 
 - 说话人分离没做（只保留转写文本里的「张工：」这类前缀）

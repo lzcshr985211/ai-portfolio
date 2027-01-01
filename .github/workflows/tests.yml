@@ -1,0 +1,26 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 单元测试不调真实模型，只依赖 pydantic + python-dotenv
+      - run: pip install pydantic python-dotenv
+
+      - name: meeting-minutes-agent tests
+        working-directory: meeting-minutes-agent
+        run: python -m unittest discover -s tests -v
+
+      - name: job-radar-agent tests
+        working-directory: job-radar-agent
+        run: python -m unittest discover -s tests -v
