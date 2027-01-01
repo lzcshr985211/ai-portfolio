@@ -14,7 +14,12 @@
 - 可选本地语音转写（faster-whisper）
 - 评测脚本 + 离线 mock 模式（没有 key 也能跑通）
 
-## 快速开始
+## 一键启动（给人看）
+
+双击 `start_all.bat`，等 8 秒，浏览器会打开两个页面（8501 / 8502）。
+完整的演示步骤、代码入口在哪看：[面试演示指南](<面试演示指南.md>)。
+
+## 快速开始（开发者）
 
 ```powershell
 cd meeting-minutes-agent
@@ -39,9 +44,11 @@ streamlit run app.py
 
 ## 文档
 
+- [面试演示指南](<面试演示指南.md>)
 - [项目思路与知识点拆解](<docs/项目思路与知识点拆解.md>)
 - [演示视频脚本](<video/演示脚本.md>)
-- [简历（DOCX）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞.docx>) · [简历（PDF）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞.pdf>)
+- [成果展示截图](<成果展示/README.md>)
+- [简历（DOCX）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞_新版.docx>) · [简历（PDF）](<resume/李志成_AI_Agent应用研发工程师_科大讯飞_新版.pdf>)
 
 ## 注意
 

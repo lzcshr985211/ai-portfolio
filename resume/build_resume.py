@@ -1,4 +1,4 @@
-﻿# -*- coding: utf-8 -*-
+# -*- coding: utf-8 -*-
 """生成一页中文简历：李志成 · 科大讯飞 AI Agent 应用研发工程师（2027 届校招）。"""
 from docx import Document
 from docx.enum.text import WD_TAB_ALIGNMENT
@@ -96,7 +96,7 @@ sec.right_margin = Cm(1.55)
 p = para(doc, space_after=1)
 style_run(p.add_run("李志成"), size=19, bold=True)
 p2 = para(doc, space_after=0)
-style_run(p2.add_run("求职意向：AI Agent 应用研发工程师（科大讯飞 2027 届校招）   ·   2027 届本科"), size=9.0, color="333333")
+style_run(p2.add_run("求职意向：AI Agent 应用研发工程师（科大讯飞 2027 届校招）   ·   2027 届本科   ·   可实习"), size=9.0, color="333333")
 p3 = para(doc, space_after=0)
 style_run(
     p3.add_run("183-2680-5968   ｜   2705794017@qq.com   ｜   github.com/lzcshr985211"),
@@ -116,47 +116,48 @@ bullet(
 # ---- 项目经历 ----
 section(doc, "项目经历")
 
-entry(doc, "会议纪要 Agent（个人项目）", "2026.12 – 2027.01")
-sub(doc, "Python · FastAPI · Streamlit · SQLite · OpenAI 兼容 API · faster-whisper")
+entry(doc, "会议纪要 Agent（个人项目）", "2027.01")
+sub(doc, "Python · Streamlit · SQLite · DeepSeek API")
 bullet(
     doc,
-    "从会议转写做一条可执行闭环：本地语音转写 → LLM 结构化抽取（决议 / 待办 / 待确认问题）→ Pydantic 校验 → 待办落库 → 导出 .ics。",
+    "实习时每周要记例会纪要，就自己做了个小工具：把会议记录贴进去，自动拆出摘要、决定和待办。",
 )
 bullet(
     doc,
-    "不信任模型输出：字段类型、优先级枚举都由 Pydantic 校验，校验失败时把错误信息回传模型重试（最多 2 次）。",
+    "待办字段用 Pydantic 定死（负责人 / 任务 / 截止时间 / 优先级）。模型偶尔会漏字段或把优先级写错，遇到这种情况就把报错原文发回去让它重写，最多两次。",
 )
 bullet(
     doc,
-    "追问环节实现 Tool Calling 循环：模型自己决定调用 search_meetings / list_open_actions / complete_action，查完再答；限制最大轮数防止死循环。",
+    "待办存在 SQLite 里，能导出 .ics；另有一个追问窗口，模型自己决定要不要查库（查待办、搜历史纪要、标记完成）。",
 )
 bullet(
     doc,
-    "建了 2 段会议、8 条人工标注待办的评测集，按待办召回率 / 精确率做回归评测。",
+    "拿 2 段自己写的例会记录、8 条手工标注的待办，对了一遍召回率和精确率。",
 )
 
-entry(doc, "求职雷达 Agent（个人项目）", "2026.12 – 2027.01")
-sub(doc, "Python · Streamlit · Pydantic · SQLite · OpenAI 兼容 API")
+entry(doc, "求职雷达 Agent（个人项目）", "2027.01")
+sub(doc, "Python · Streamlit · SQLite · DeepSeek API")
 bullet(
     doc,
-    "输入 JD 与简历，输出带证据的匹配结论：JD 解析成 must / nice 两档要求并给权重 → 分维度打分 → 缺口清单 → 改写建议。",
+    "秋招投简历时做的：把岗位 JD 和简历放在一起看，这个岗位到底值不值得投。",
 )
 bullet(
     doc,
-    "匹配结论强制引用简历原文作为 evidence，找不到就留空；另输出 do_not_claim 列表，提醒面试时不能硬说会的内容。",
+    "先把 JD 拆成硬性要求和加分项，再逐项对简历打分；每项分数都要引简历里的原话当依据，原文里找不到就写「没证据」。",
 )
-bullet(doc, "投递台账落 SQLite；用 3 条人工标注 JD 做 verdict 一致性评测。")
+bullet(
+    doc,
+    "最后给出还缺什么、简历哪句可以怎么改，另附一份「面试先别提」的清单（JD 写了但简历没有证据的）。",
+)
+bullet(doc, "拿 3 条 JD 标了人工结论，对比它给的建议跟我判断得一致不一致。")
 
 entry(doc, "工程项目文档 RAG 问答助手（个人项目）", "2026.10 – 2026.11")
-sub(doc, "Python · FastAPI · Chroma · Streamlit · DeepSeek API")
+sub(doc, "Python · Chroma · Streamlit · DeepSeek API")
 bullet(
     doc,
-    "文档解析（PDF / Word）→ 切分 → Embedding 入库 → Top-K 检索 → Prompt 拼装 → 调用 DeepSeek，支持多轮对话与 SSE 流式输出。",
+    "把工程规范和技术文件切块放进向量库，提问时先检索再让模型回答，回答里带原文出处，检索不到就直接说不知道。",
 )
-bullet(
-    doc,
-    "提示限定「仅依据检索内容回答」并展示原文出处，检索无命中时拒答；用 30 余条问答样本做回归测试。",
-)
+bullet(doc, "用 30 多条问答样本调了切分粒度和 Top-K。")
 
 # ---- 实习经历 ----
 section(doc, "实习经历")
@@ -169,11 +170,11 @@ bullet(doc, "参与图纸会审、技术交底与验收资料整理，参与质�
 section(doc, "核心技能")
 bullet(
     doc,
-    "编程：Python（pandas、numpy、matplotlib、FastAPI、Streamlit）、C 语言、基础 SQL。",
+    "编程：Python（pandas、matplotlib、FastAPI、Streamlit）、C 语言、基础 SQL。",
 )
 bullet(
     doc,
-    "大模型：Prompt / Context Engineering、结构化输出、Tool Calling、RAG、Embedding 与向量检索（Chroma）、OpenAI 兼容 API、SSE 流式输出。",
+    "大模型：RAG、Embedding 检索（Chroma）、结构化输出、Tool Calling、OpenAI 兼容接口、SSE 流式输出。",
 )
 bullet(doc, "工具：Git / GitHub、VS Code、Anaconda、SQLite。")
 
@@ -181,6 +182,11 @@ bullet(doc, "工具：Git / GitHub、VS Code、Anaconda、SQLite。")
 section(doc, "证书与荣誉")
 bullet(doc, "全国计算机二级（C 语言程序设计）· CET-4（453 分）· 校级二等奖学金 ×2 · 校级三好学生 · 校级数学建模竞赛三等奖（2024.10，负责编程）")
 
-doc.save(OUT)
-print("saved:", OUT)
+try:
+    doc.save(OUT)
+    print("saved:", OUT)
+except PermissionError:
+    alt = OUT.replace(".docx", "_新版.docx")
+    doc.save(alt)
+    print("原文件被占用（可能在 Word 里开着），已另存为:", alt)
 
