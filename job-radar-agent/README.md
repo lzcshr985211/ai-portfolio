@@ -72,6 +72,7 @@ copy .env.example .env
 - 终端出现 `>>>`：进到 Python 交互模式了，输入 `exit()` 回车退出，再重来。
 - `'xxx' 不是内部或外部命令`：命令贴错终端或目录了；先 `cd` 到 `job-radar-agent`。
 - `ModuleNotFoundError`：依赖没装，回到第 2 步。
+- 页面出现 `Decompressor.decompress() got an unexpected keyword argument 'output_buffer_limit'`：本机 Brotli 版本太旧，重新执行第 2 步安装依赖（requirements 已带 `brotli>=1.2.0`）。
 - 端口被占用：换一个端口，比如 `--server.port 8503`。
 
 ## 评测

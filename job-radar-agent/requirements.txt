@@ -1,5 +1,9 @@
-﻿openai>=1.0
+openai>=1.0
 streamlit>=1.30
 pydantic>=2.0
 python-dotenv>=1.0
 pandas>=2.0
+
+# httpx2 解 Brotli 响应需要新版实现（旧版会报 output_buffer_limit 参数错误）
+brotli>=1.2.0; platform_python_implementation == "CPython"
+brotlicffi>=1.2.0.2; platform_python_implementation != "CPython"
